@@ -10,9 +10,9 @@ def get_user():
     connection = sqlite3.connect("users.db")
     cursor = connection.cursor()
 
-    # Intentionally vulnerable: SQL injection
-    query = "SELECT * FROM users WHERE username = '" + username + "'"
-    cursor.execute(query)
+    # Use parameterized query to prevent SQL injection
+    query = "SELECT * FROM users WHERE username = ?"
+    cursor.execute(query, (username,))
 
     return str(cursor.fetchall())
 
