@@ -1,17 +1,20 @@
 import sqlite3
+from flask import Flask, request
 
-def get_user(username):
+app = Flask(__name__)
+
+@app.route("/user")
+def get_user():
+    username = request.args.get("username")
+
     connection = sqlite3.connect("users.db")
     cursor = connection.cursor()
 
-    # Intentionally vulnerable SQL query for CodeQL training
+    # Intentionally vulnerable: SQL injection
     query = "SELECT * FROM users WHERE username = '" + username + "'"
-
     cursor.execute(query)
 
-    return cursor.fetchall()
-
+    return str(cursor.fetchall())
 
 if __name__ == "__main__":
-    user = input("Enter username: ")
-    print(get_user(user))
+    app.run()
