@@ -11,7 +11,7 @@ def get_user():
     cursor = connection.cursor()
 
     # Use parameterized query to prevent SQL injection
-    query = "SELECT * FROM users WHERE username = '" + username + "'"
+    query = "SELECT * FROM users WHERE username = ?"
     cursor.execute(query, (username,))
 
     return str(cursor.fetchall())
