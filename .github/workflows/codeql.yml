@@ -21,20 +21,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      # Step 2: Initialize CodeQL
+
       - name: Initialize CodeQL
+        id: init
         uses: github/codeql-action/init@v4
         with:
           languages: python
           build-mode: none
           queries: security-extended
 
-      # Step 3: Inspect CodeQL installation
       - name: Verify CodeQL CLI
+        env:
+          CODEQL: ${{ steps.init.outputs.codeql-path }}
         run: |
-          codeql version
-          codeql resolve languages
-          codeql resolve packs
+          "$CODEQL" version
+          "$CODEQL" resolve languages
+          "$CODEQL" resolve packs
+
 
       # Step 4: Analyze source code
       - name: Perform CodeQL Analysis
